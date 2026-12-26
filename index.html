@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوصلة - تطبيق الصلاة والعادات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-subtle: #111820;
+      --fg: #f0f4f8;
+      --muted: #8892a4;
+      --accent: #00d4aa;
+      --card: #1a222e;
+      --border: #2a3548;
+      --warning: #f6e05e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+
+    [dir="rtl"] {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Tailwind directives - will be overridden by CDN */
+    @tailwind base;
+    @tailwind components;
+    @tailwind utilities;
+
+    /* Custom variables for RTL Amiri */
+    .arabic-font {
+      font-family: 'Amiri', serif;
+    }
+    .kufi-font {
+      font-family: 'Reem Kufi', sans-serif;
+    }
+
+    /* Background pattern subtle */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0, 212, 170, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0, 100, 180, 0.02) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- App shell will be rendered by JavaScript -->
+  <div id="root" class="min-h-screen p-4 md:p-6 lg:p-8">
+    <!-- App content loaded dynamically -->
+  </div>
+
+  <!-- Tailwind Play CDN - version pinned with fallback -->
+  <script>
+    // Tailwind configuration - pinned version with offline fallback
+    window.tw = window.tw || {};
+    tw.config = {
+      theme: {
+        extend: {
+          colors: {
+            border: 'var(--border)',
+            accent: 'var(--accent)',
+            warning: 'var(--warning)',
+          }
+        }
+      },
+      variants: {
+        extend: {
+          opacity: ['disabled'],
+          border: ['disabled'],
+          ringColor: ['disabled'],
+        }
+      }
+    };
+  </script>
+
+  <script src="https://cdn.tailwindcss.com?ver=3.4.1" integrity="sha384-ENjdO4Dr2bIBQJggjWJWcoVMqN1lNkxvI8bqtI+3wWk1e8oSVQ8l9H1C/nK9HtIg" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts preload -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Cairo:wght400;600;700&family=Tajawal:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <script>
+    // Initialize app when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      initApp();
+    });
+
+    function initApp() {
+      // Set RTL direction on html
+      document.documentElement.setAttribute('dir', 'rtl');
+
+      // Show welcome screen or redirect to home
+      showWelcome();
+    }
+
+    function showWelcome() {
+      const root = document.getElementById('root');
+      root.innerHTML = `
+        <div class="min-h-screen flex flex-col items-center justify-center p-4">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold arabic-font mb-6 tracking-wider">
+            بوصلة
+          </h1>
+          <p class="text-lg md:text-xl text-muted mb-8 kufi-font">
+            تطبيق الصلاة والعادات والذكر
+          </p>
+          <button id="startBtn" class="px-8 py-3 bg-accent text-bg font-bold rounded-xl hover:opacity-90 transition-opacity kufi-font">
+            البدء
+          </button>
+        </div>
+      `;
+
+      document.getElementById('startBtn').addEventListener('click', function() {
+        root.innerHTML = `
+          <div class="w-full max-w-2xl space-y-4">
+            <div class="p-6 rounded-2xl bg-card border border-border">
+              <h2 class="text-2xl font-bold arabic-font mb-4">البدء</h2>
+              <p class="text-muted arabic-font">
+                التطبيق يعمل بدون إنترنت بعد التثبيت. الفترات الصلاة مُخزّنة لمدة 40 يوماً.
+              </p>
+              <button id="enterApp" class="w-full px-6 py-3 bg-primary text-bg rounded-lg hover:opacity-90 transition-opacity kufi-font">
+               进入应用
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "": {
+    "plugins": {
+      "CapacitorLocalNotifications": {
+        "smallIcon": "ic_launcher",
+        "largeIcon": "ic_launcher",
+        "iconColor": "#00d4aa",
+        "color": "#0b0f14"
+      }
+    }
+  },
+  "android": {
+    "buildOptions": {
+      "keystorePath": "debug.keystore",
+      "keystorePassword": "android",
+      "keyAlias": "androiddebugkey",
+      "keyPassword": "android"
+    },
+    "adb": {
+      "extraFlags": []
+    }
+  },
+  "ios": {},
+  "webDir": "www",
+  "name": "بوصلة",
+  "id": "com.mostafa.bosla",
+  "version": "1.0.0"
+}
